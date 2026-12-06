@@ -8,10 +8,28 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Eve × Velvet Rebellion — Trasa SOVEREIGN (demo)</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">
-  <script type="module" crossorigin src="./assets/index-Cs1hOfiw.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DJkdkYF6.css">
+<style>
+  html,body{margin:0;height:100%;background:#08030a;color:#f4ecf7;}
+  #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-family:Georgia,"Times New Roman",serif;text-align:center;padding:28px;
+    background:radial-gradient(ellipse at 50% 32%,#4a1220 0%,#08030a 68%);z-index:1}
+  #boot h1{font-size:clamp(64px,16vw,132px);margin:0;letter-spacing:.04em;line-height:.9;
+    background:linear-gradient(180deg,#fff 10%,#ffc2cf 45%,#ff2d55 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #boot p{margin:10px 0 0;letter-spacing:.32em;text-transform:uppercase;opacity:.72;font-size:12px}
+  #boot .bar{width:min(240px,70vw);height:3px;background:rgba(255,255,255,.12);margin-top:28px;border-radius:2px;overflow:hidden}
+  #boot .bar i{display:block;height:100%;width:38%;background:#ff2d55;animation:bootbar 1.15s ease-in-out infinite}
+  @keyframes bootbar{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+</style>
+  <script type="module" crossorigin src="./assets/index-C5-U88zJ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BACF9U3o.css">
 </head>
 <body>
-<div id="app"></div>
+<div id="app">
+  <div id="boot">
+    <h1>Eve</h1>
+    <p>Velvet Rebellion</p>
+    <div class="bar" role="progressbar" aria-label="Loading"><i></i></div>
+  </div>
+</div>
 </body>
 </html>
