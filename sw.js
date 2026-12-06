@@ -1,5 +1,6 @@
-/* Eve × Velvet Rebellion demo — scope /eve-band-demo/. Network-first so we are not stuck on a stale Eve-site cache. */
-const SCOPE_HINT = '/eve-band-demo/';
+/* Eve × Velvet Rebellion demo, scope /eve-band-demo/.
+   Only page navigations go through here (network-first) so the Eve-site worker can never serve a stale page.
+   Assets are content-hashed / versioned and use the normal HTTP cache. */
 self.addEventListener('install', (e) => e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
   const keys = await caches.keys();
@@ -7,10 +8,6 @@ self.addEventListener('activate', (e) => e.waitUntil((async () => {
   await self.clients.claim();
 })()));
 self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-  if (!url.pathname.includes(SCOPE_HINT) && !url.pathname.endsWith('/eve-band-demo')) return;
-  e.respondWith(fetch(req).catch(() => caches.match(req)));
+  if (e.request.mode !== 'navigate') return;
+  e.respondWith(fetch(e.request, { cache: 'no-store' }).catch(() => caches.match(e.request)));
 });
